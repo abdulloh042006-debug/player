@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -58,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shaxsiy.player.data.db.GroupWithTrackCount
 import com.shaxsiy.player.ui.components.GlassCard
+import com.shaxsiy.player.ui.components.MusicIdentityTile
 import com.shaxsiy.player.ui.components.GlassCircleIconButton
 import com.shaxsiy.player.ui.components.formatTimeMs
 import com.shaxsiy.player.ui.components.iosBounceClickable
@@ -139,13 +139,13 @@ private fun GroupsListScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GlassCircleIconButton(
                         onClick = { exportLauncher.launch("shaxsiy_guruhlar_backup.json") },
-                        size = 40.dp
+                        size = 48.dp
                     ) {
                         Icon(Icons.Default.Backup, contentDescription = "Zaxira nusxa", tint = NeonCyan, modifier = Modifier.size(19.dp))
                     }
                     GlassCircleIconButton(
                         onClick = { importLauncher.launch(arrayOf("application/json")) },
-                        size = 40.dp
+                        size = 48.dp
                     ) {
                         Icon(Icons.Default.Restore, contentDescription = "Tiklash", tint = NeonMagenta, modifier = Modifier.size(19.dp))
                     }
@@ -192,20 +192,10 @@ private fun GroupsListScreen(
                                     .padding(14.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(
-                                            Brush.linearGradient(
-                                                listOf(NeonCyan.copy(alpha = 0.25f), NeonMagenta.copy(alpha = 0.25f))
-                                            )
-                                        )
-                                        .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(14.dp)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(Icons.Default.Folder, contentDescription = null, tint = NeonCyan)
-                                }
+                                MusicIdentityTile(
+                                    label = group.name,
+                                    fallbackIcon = Icons.Default.Folder
+                                )
                                 Spacer(modifier = Modifier.width(14.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
@@ -341,7 +331,7 @@ private fun GroupDetailScreen(
                 .padding(top = 14.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            GlassCircleIconButton(onClick = onBack, size = 40.dp) {
+            GlassCircleIconButton(onClick = onBack, size = 48.dp) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Orqaga", tint = TextPrimary, modifier = Modifier.size(20.dp))
             }
             Spacer(modifier = Modifier.width(12.dp))

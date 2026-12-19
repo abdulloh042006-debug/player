@@ -1,8 +1,6 @@
 package com.shaxsiy.player.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
@@ -39,9 +36,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -49,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.shaxsiy.player.ui.components.GlassCard
 import com.shaxsiy.player.ui.components.GlassCircleIconButton
 import com.shaxsiy.player.ui.components.GlassSearchBar
+import com.shaxsiy.player.ui.components.MusicIdentityTile
 import com.shaxsiy.player.ui.components.formatTimeMs
 import com.shaxsiy.player.ui.theme.NeonCyan
 import com.shaxsiy.player.ui.theme.NeonMagenta
@@ -100,7 +95,7 @@ fun AllSongsScreen(viewModel: PlayerViewModel) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GlassCircleIconButton(
                         onClick = { showPickGroupDialog = true },
-                        size = 40.dp,
+                        size = 48.dp,
                         isGlowing = true,
                         glowColor = NeonCyan
                     ) {
@@ -108,7 +103,7 @@ fun AllSongsScreen(viewModel: PlayerViewModel) {
                     }
                     GlassCircleIconButton(
                         onClick = { selectedUris.clear() },
-                        size = 40.dp
+                        size = 48.dp
                     ) {
                         Icon(Icons.Default.Close, contentDescription = "Bekor qilish", tint = TextPrimary, modifier = Modifier.size(20.dp))
                     }
@@ -130,7 +125,7 @@ fun AllSongsScreen(viewModel: PlayerViewModel) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GlassCircleIconButton(
                         onClick = { viewModel.toggleHideShortAudio() },
-                        size = 40.dp,
+                        size = 48.dp,
                         isGlowing = hideShort,
                         glowColor = NeonCyan
                     ) {
@@ -143,7 +138,7 @@ fun AllSongsScreen(viewModel: PlayerViewModel) {
                     }
                     GlassCircleIconButton(
                         onClick = { viewModel.scanLocalAudio() },
-                        size = 40.dp
+                        size = 48.dp
                     ) {
                         Icon(Icons.Default.Refresh, contentDescription = "Yangilash", tint = TextPrimary, modifier = Modifier.size(19.dp))
                     }
@@ -204,28 +199,12 @@ fun AllSongsScreen(viewModel: PlayerViewModel) {
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                             } else {
-                                Box(
-                                    modifier = Modifier
-                                        .size(42.dp)
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .background(
-                                            Brush.linearGradient(
-                                                listOf(
-                                                    NeonCyan.copy(alpha = if (isPlayingTrack) 0.35f else 0.16f),
-                                                    NeonMagenta.copy(alpha = if (isPlayingTrack) 0.35f else 0.16f)
-                                                )
-                                            )
-                                        )
-                                        .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(12.dp)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        Icons.Default.MusicNote,
-                                        contentDescription = null,
-                                        tint = if (isPlayingTrack) NeonCyan else TextSecondary,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
+                                MusicIdentityTile(
+                                    label = track.artist,
+                                    fallbackIcon = Icons.Default.MusicNote,
+                                    modifier = Modifier.size(44.dp),
+                                    active = isPlayingTrack
+                                )
                                 Spacer(modifier = Modifier.width(12.dp))
                             }
 
