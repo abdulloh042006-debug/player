@@ -25,16 +25,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.LibraryMusic
-import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.outlined.FolderCopy
+import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.LibraryMusic
+import androidx.compose.material.icons.outlined.Podcasts
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -53,14 +56,16 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
 import com.shaxsiy.player.ui.components.FullPlayerSheet
 import com.shaxsiy.player.ui.components.GlassAmbientBackground
 import com.shaxsiy.player.ui.components.MiniPlayer
-import com.shaxsiy.player.ui.components.iosBounceClickable
+import com.shaxsiy.player.ui.components.PlayerBrandBar
 import com.shaxsiy.player.ui.screens.AllSongsScreen
 import com.shaxsiy.player.ui.screens.GroupsTabScreen
 import com.shaxsiy.player.ui.screens.SpotifyScreen
@@ -123,10 +128,10 @@ private fun MainAppScreen(viewModel: PlayerViewModel) {
 
     val navItems = remember {
         listOf(
-            GlassNavItem(0, "Guruhlar", Icons.Default.Folder, NeonCyan),
-            GlassNavItem(1, "Musiqalar", Icons.Default.LibraryMusic, NeonMagenta),
-            GlassNavItem(2, "Spotify", Icons.Default.Cloud, AccentSpotify),
-            GlassNavItem(3, "Yandex", Icons.Default.MusicNote, YandexGold)
+            GlassNavItem(0, "Guruhlar", Icons.Outlined.FolderCopy, NeonCyan),
+            GlassNavItem(1, "Musiqalar", Icons.Outlined.LibraryMusic, NeonMagenta),
+            GlassNavItem(2, "Spotify", Icons.Outlined.Podcasts, AccentSpotify),
+            GlassNavItem(3, "Yandex", Icons.Outlined.Headphones, YandexGold)
         )
     }
 
@@ -160,6 +165,7 @@ private fun MainAppScreen(viewModel: PlayerViewModel) {
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding(),
+            topBar = { PlayerBrandBar() },
             bottomBar = {
                 Column(modifier = Modifier.navigationBarsPadding()) {
                     if (playbackState.currentTrack != null) {
@@ -200,14 +206,17 @@ private fun MainAppScreen(viewModel: PlayerViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 8.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceAround,
+                                .selectableGroup()
+                                .padding(horizontal = 6.dp, vertical = 6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             navItems.forEach { item ->
                                 val isSelected = selectedTab == item.index
                                 Box(
                                     modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 52.dp)
                                         .clip(RoundedCornerShape(20.dp))
                                         .background(
                                             if (isSelected) {
@@ -226,14 +235,18 @@ private fun MainAppScreen(viewModel: PlayerViewModel) {
                                             color = if (isSelected) item.activeColor.copy(alpha = 0.65f) else Color.Transparent,
                                             shape = RoundedCornerShape(20.dp)
                                         )
-                                        .iosBounceClickable(scaleDown = 0.92f) { selectedTab = item.index }
-                                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                                        .selectable(
+                                            selected = isSelected,
+                                            role = Role.Tab,
+                                            onClick = { selectedTab = item.index }
+                                        )
+                                        .padding(horizontal = 2.dp, vertical = 6.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                         Icon(
                                             imageVector = item.icon,
-                                            contentDescription = item.label,
+                                            contentDescription = null,
                                             tint = if (isSelected) item.activeColor else TextSecondary,
                                             modifier = Modifier.size(22.dp)
                                         )
@@ -242,6 +255,8 @@ private fun MainAppScreen(viewModel: PlayerViewModel) {
                                             text = item.label,
                                             color = if (isSelected) TextPrimary else TextSecondary,
                                             fontSize = 11.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                         )
                                     }

@@ -40,7 +40,6 @@ data class YandexMusicUiState(
     val accountLogin: String = "",
     val playlists: List<YandexPlaylistItem> = emptyList(),
     val likedSongs: List<YandexTrackItem> = emptyList(),
-    val searchResults: List<YandexTrackItem> = emptyList(),
     val selectedPlaylistTitle: String? = null,
     val selectedPlaylistTracks: List<YandexTrackItem> = emptyList(),
     val statusMessage: String? = null
@@ -187,35 +186,6 @@ class YandexMusicManager(private val context: Context) {
         }
     }
 
-    suspend fun searchTracks(query: String) {
-        if (query.isBlank() || getToken().isNullOrBlank()) {
-            _state.update { it.copy(searchResults = emptyList()) }
-            return
-        }
-        _state.update { it.copy(isLoading = true, statusMessage = null) }
-        try {
-            val encoded = withContext(Dispatchers.IO) { URLEncoder.encode(query, "UTF-8") }
-            val body = apiRequest("GET", "/search?text=$encoded&type=track&page=0")
-            if (body.isNullOrBlank()) {
-                _state.update { it.copy(isLoading = false, searchResults = emptyList()) }
-                return
-            }
-            val json = gson.fromJson(body, JsonObject::class.java)
-            val results = json.getAsJsonObject("result")
-                ?.getAsJsonObject("tracks")
-                ?.getAsJsonArray("results")
-                ?.mapNotNull { parseTrackObject(it.asJsonObject) }
-                .orEmpty()
-
-            _state.update { it.copy(isLoading = false, searchResults = results) }
-        } catch (_: Exception) {
-            _state.update { it.copy(isLoading = false, statusMessage = "Qidiruvda xatolik yuz berdi.") }
-        }
-    }
-
-    /**
-     * Yandex Music trek ID bo‘yicha to‘g‘ridan-to‘g‘ri MP3 stream URL oladi.
-     */
     suspend fun resolveStreamUrl(trackId: String): String? = withContext(Dispatchers.IO) {
         try {
             val infoBody = apiRequest("GET", "/tracks/$trackId/download-info") ?: return@withContext null

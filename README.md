@@ -14,3 +14,8 @@ Lokal: `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
 1. Ilovada **Yandex** tabini oching → **Brauzerda Token olish**.
 2. Yandex hisobiga kiring; manzil satridagi to‘liq havolani (yoki `access_token=...`) nusxalang.
 3. Ilovadagi maydonga joylab, **Yandex Music ulash** ni bosing.
+
+### Qidiruv
+Yandex bo‘limidagi qidiruv yuklangan sevimlilarni nom/ijrochi bo‘yicha saralaydi.
+**Yandex katalogida qidirish** esa so‘rovni Yandex Music ilovasi yoki saytida ochadi; buning uchun Shaxsiy Pleyerga hisob ulash shart emas.
+[Ulanish va qidiruv kodi haqida](docs/yandex-music.md).
