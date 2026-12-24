@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Logout
@@ -40,6 +42,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shaxsiy.player.data.yandex.WaveLaunchResult
+import com.shaxsiy.player.data.yandex.YandexWaveLauncher
 import com.shaxsiy.player.ui.components.GlassCard
 import com.shaxsiy.player.ui.components.GlassCircleIconButton
 import com.shaxsiy.player.ui.components.GlassSearchBar
@@ -66,10 +70,12 @@ fun YandexMusicScreen(viewModel: PlayerViewModel) {
         }
     }
 
+    val pageScroll = rememberScrollState()
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp)
+            .then(if (!state.isConnected) Modifier.verticalScroll(pageScroll) else Modifier)
     ) {
         Row(
             modifier = Modifier
@@ -115,6 +121,46 @@ fun YandexMusicScreen(viewModel: PlayerViewModel) {
                         size = 40.dp
                     ) {
                         Icon(Icons.Default.Logout, contentDescription = "Chiqish", tint = TextSecondary, modifier = Modifier.size(19.dp))
+                    }
+                }
+            }
+        }
+
+        if (state.selectedPlaylistTitle == null) {
+            GlassCard(
+                cornerRadius = 20.dp,
+                isHighlighted = true,
+                accentColor = YandexGold,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text(
+                        "Mening to‘lqinim",
+                        color = YandexGold,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        "Yandex tavsiya qilgan musiqalarni ketma-ket tinglang. Rasmiy Yandex Music ochilgach, «Mening to‘lqinim»ni bosing.",
+                        color = TextSecondary,
+                        fontSize = 12.sp
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(
+                        onClick = {
+                            if (YandexWaveLauncher.open(context) == WaveLaunchResult.UNAVAILABLE) {
+                                viewModel.showToast("Yandex Music yoki brauzerni ochib bo‘lmadi.")
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = YandexGold,
+                            contentColor = DeepSpaceBg
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(Icons.Default.OpenInBrowser, contentDescription = null)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("Yandex Music’ni ochish", fontWeight = FontWeight.Bold)
                     }
                 }
             }

@@ -15,6 +15,16 @@ Lokal: `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
 2. Yandex hisobiga kiring; manzil satridagi to‘liq havolani (yoki `access_token=...`) nusxalang.
 3. Ilovadagi maydonga joylab, **Yandex Music ulash** ni bosing.
 
+### Mening to‘lqinim (1.1.1)
+Yandex tabidagi **Mening to‘lqinim → Yandex Music’ni ochish** tugmasi
+rasmiy Android ilovasini ochadi; ilova mavjud bo‘lmasa rasmiy veb-saytga
+o‘tadi. U yerda «Mening to‘lqinim»ni o‘zingiz bosing. Buning uchun Player’da
+token kiritish shart emas. Yandex hisobingiz, tarifingiz va qo‘shiqlarni ijro
+etish Yandex’ning o‘z ilovasida boshqariladi. Bu Player ichidagi avtomatik
+tavsiya algoritmi yoki oqimni qayta ijro etish emas; rasmiy ochiq integratsiya
+tasdiqlanmagan. Android orqali tashqi ilovaga o‘tish mikrofon marshrutini
+global boshqarmaydi.
+
 ## Audio Splitter / Mic Switcher (Android 8+)
 
 Player → yuqoridagi **Sozlamalar** tugmasi. Split ON simli/USB quloqchinni
