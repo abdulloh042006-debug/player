@@ -81,7 +81,7 @@ class AudioSettingsActivity : ComponentActivity() {
         }
     }
 
-    private fun setSplit(enabled: Boolean) {
+    private fun changeSplitMode(enabled: Boolean) {
         split = enabled
         prefs.edit().putBoolean("split", enabled).apply()
         if (enabled) { inputId = null; outputId = null; AudioRouterManager.playerOutput.value = null }
@@ -194,7 +194,7 @@ class AudioSettingsActivity : ComponentActivity() {
                 Card {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Split Mode", style = MaterialTheme.typography.titleLarge)
-                        Button(onClick = { setSplit(!split) }, enabled = busy.isEmpty(), modifier = Modifier.fillMaxWidth()) {
+                        Button(onClick = { changeSplitMode(!split) }, enabled = busy.isEmpty(), modifier = Modifier.fillMaxWidth()) {
                             Text(if (split) "ON · Telefon mikrofoni + quloqchin" else "OFF · Splitni yoqish")
                         }
                         if (split) {
@@ -247,7 +247,7 @@ class AudioSettingsActivity : ComponentActivity() {
                         }, label = { Text(option) })
                     }
                 }
-                OutlinedButton(onClick = { setSplit(false); inputId = null; outputId = null; AudioRouterManager.playerOutput.value = null; communication = false },
+                OutlinedButton(onClick = { changeSplitMode(false); inputId = null; outputId = null; AudioRouterManager.playerOutput.value = null; communication = false },
                     enabled = busy.isEmpty()) { Text("Audio tanlovini tiklash") }
             }
         }
