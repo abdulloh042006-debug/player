@@ -2,6 +2,11 @@ package com.shaxsiy.player.service
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.content.SharedPreferences
+import android.media.AudioDeviceCallback
+import com.shaxsiy.player.audio.AudioRouterManager
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collect
 import android.os.Bundle
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
@@ -22,6 +27,12 @@ import com.shaxsiy.player.MainActivity
 class PlaybackService : MediaSessionService() {
 
     private var mediaSession: MediaSession? = null
+    private var routeCallback: AudioDeviceCallback? = null
+    private var routeManager: AudioRouterManager? = null
+    private var routePrefs: SharedPreferences? = null
+    private var routeListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
+    private val routeScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
 
     companion object {
         const val ACTION_REWIND_10 = "com.shaxsiy.player.ACTION_REWIND_10"
@@ -47,6 +58,26 @@ class PlaybackService : MediaSessionService() {
             .setSeekForwardIncrementMs(10_000L)
             .build()
         audioSessionId = player.audioSessionId
+
+        // Local player output preference only; no system-wide routing or microphone capture.
+        val router = AudioRouterManager(this)
+        val prefs = getSharedPreferences("audio_settings", MODE_PRIVATE)
+        routeManager = router
+        routePrefs = prefs
+        fun applyRoute() {
+            val requested = if (prefs.getBoolean("split", false)) router.wired
+                else router.outputs.firstOrNull { it.id == AudioRouterManager.playerOutput.value }
+            if (requested == null && AudioRouterManager.playerOutput.value != null) {
+                AudioRouterManager.playerOutput.value = null
+            }
+            player.setPreferredAudioDevice(requested)
+        }
+        routeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == "split") applyRoute()
+        }.also { prefs.registerOnSharedPreferenceChangeListener(it) }
+        routeCallback = router.observe { applyRoute() }
+        routeScope.launch { AudioRouterManager.playerOutput.collect { applyRoute() } }
+        applyRoute()
 
         val openAppIntent = PendingIntent.getActivity(
             this,
@@ -124,6 +155,9 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        routeScope.cancel()
+        routeCallback?.let { routeManager?.remove(it) }
+        routeListener?.let { routePrefs?.unregisterOnSharedPreferenceChangeListener(it) }
         mediaSession?.run {
             player.release()
             release()

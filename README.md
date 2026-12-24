@@ -14,3 +14,36 @@ Lokal: `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
 1. Ilovada **Yandex** tabini oching → **Brauzerda Token olish**.
 2. Yandex hisobiga kiring; manzil satridagi to‘liq havolani (yoki `access_token=...`) nusxalang.
 3. Ilovadagi maydonga joylab, **Yandex Music ulash** ni bosing.
+
+## Audio Splitter / Mic Switcher (Android 8+)
+
+Player → yuqoridagi **Sozlamalar** tugmasi. Split ON simli/USB quloqchinni
+chiqish, telefon mikrofonini kirish sifatida tanlaydi. OFF holatida kanallarni
+mustaqil tanlang yoki Avtomatik qoldiring. Tanlangan chiqish mahalliy Media3
+ijrosi va diktofon sinoviga tatbiq etiladi; Spotify/Yandex tashqi ilovalariga emas.
+Android preferred device'ni rad qilishi yoki boshqasiga yo‘naltirishi mumkin.
+
+1. Simli quloqchinni ulang. Split ON → **Mic Test**. Birinchi foydalanishda
+   mikrofon ruxsatini bering. Telefon mikrofoniga 5 soniya gapiring.
+2. Haqiqiy mikrofon/chiqish yo‘li diagnostikada ko‘rsatiladi. Tanlangan
+   mikrofon mos kelmasa yozuv saqlanmaydi; chiqish mos kelmasa ijro to‘xtaydi.
+3. **Ovoz yozish** (60 soniyagacha) → Tugatish → Eshitish/Yuborish.
+   WAV fayli lokal keshda, faqat Android ulashish oynasi orqali yuboriladi.
+   Telegram uni ovoz fayli deb qabul qilishi mumkin, native voice-note kafolatlanmaydi.
+4. Android 12+ qurilmada aloqa rejimi tajribasini faqat qisqa Mic Test uchun
+   yoqish mumkin. Android aloqa chiqishi bilan mos kirishni o‘zi tanlaydi;
+   rejim sinovdan keyin tiklanadi. Android 8–11 per-stream routing ishlatadi.
+5. Tezkor sozlamalardagi Edit tugmasidan "Mikrofon sozlamalari" plitkasini qo‘shing.
+   U sozlamalarni ochadi; fonda mikrofonni ishlatmaydi.
+
+**Cheklovlar:** root-siz boshqa ilovalarning yozish qurilmasini global majburlash
+imkoni yo‘q. ADB/Shizuku oddiy, modeldan mustaqil audio API bermaydi; maxsus
+tizim vakolatlari va OEM audio policy talab qilishi mumkin, bu versiyada
+qo‘llanmaydi. Yozuv faqat ko‘rinadigan sozlamalar oynasida ishlaydi; oynadan
+chiqilganda bekor qilinadi. Shuning uchun mikrofon foreground service
+ruxsati so‘ralmaydi (mavjud media playback service saqlanadi). Sozlamalarda
+tizim, yorug‘ va qorong‘i mavzu mavjud. Fon mikrofon yozuvi yo‘q.
+
+Android Studio: JDK 17, SDK 35; `./gradlew testDebugUnitTest assembleDebug`.
+Fizik qurilmada simli, USB, uzilgan quloqchin, ruxsat rad etish, fon rejimiga
+o‘tish, chiqish va mikrofonning haqiqiy route holati tekshirilishi kerak.

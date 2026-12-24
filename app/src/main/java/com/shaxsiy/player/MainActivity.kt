@@ -35,6 +35,9 @@ import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.IconButton
+import com.shaxsiy.player.audio.AudioSettingsActivity
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -160,6 +163,14 @@ private fun MainAppScreen(viewModel: PlayerViewModel) {
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding(),
+            topBar = {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+                    horizontalArrangement = Arrangement.End) {
+                    IconButton(onClick = { context.startActivity(Intent(context, AudioSettingsActivity::class.java)) }) {
+                        Icon(Icons.Default.Settings, contentDescription = "Sozlamalar", tint = TextPrimary)
+                    }
+                }
+            },
             bottomBar = {
                 Column(modifier = Modifier.navigationBarsPadding()) {
                     if (playbackState.currentTrack != null) {
